@@ -1,0 +1,123 @@
+@import 'colors';
+@import 'variables';
+@import 'mixins';
+
+.account-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: $space-6;
+    max-width: 800px;
+}
+
+.account-card {
+    background: $bg-secondary;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-xl;
+    padding: $space-6;
+}
+
+.profile-card {
+    .profile-header {
+        @include flex-center;
+        gap: $space-5;
+        margin-bottom: $space-6;
+
+        @include mobile {
+            flex-direction: column;
+            text-align: center;
+        }
+    }
+
+    .profile-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: $radius-full;
+        background: linear-gradient(135deg, $purple-500, $purple-700);
+        @include flex-center;
+        font-size: 2.5rem;
+        flex-shrink: 0;
+        color: $text-inverse;
+    }
+
+    .profile-info {
+        flex: 1;
+    }
+
+    .profile-name {
+        font-size: $text-xl;
+        font-weight: $font-bold;
+        margin-bottom: $space-1;
+    }
+
+    .profile-email {
+        color: $text-secondary;
+        font-size: $text-sm;
+        margin-bottom: $space-3;
+    }
+
+    .profile-badge {
+        display: inline-block;
+        padding: $space-1 $space-3;
+        background: rgba($success, 0.1);
+        color: $success;
+        font-size: $text-xs;
+        font-weight: $font-medium;
+        border-radius: $radius-full;
+    }
+
+    .profile-stats {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: $space-4;
+        padding-top: $space-6;
+        border-top: 1px solid $border-subtle;
+    }
+}
+
+.stat-item {
+    @include flex-center;
+    flex-direction: column;
+    gap: $space-1;
+
+    .stat-value {
+        font-size: $text-lg;
+        font-weight: $font-semibold;
+        color: $purple-600;
+    }
+
+    .stat-label {
+        font-size: $text-xs;
+        color: $text-muted;
+    }
+}
+
+.danger-zone {
+    border-color: rgba($error, 0.15);
+
+    &:hover {
+        border-color: rgba($error, 0.3);
+    }
+}
+
+@media (min-width: 1920px) {
+    .account-grid {
+        max-width: 900px;
+    }
+
+    .profile-avatar {
+        width: 100px;
+        height: 100px;
+        font-size: 3rem;
+    }
+}
+
+@media (min-width: 2560px) {
+    .account-grid {
+        max-width: 1000px;
+        gap: $space-8;
+    }
+
+    .account-card {
+        padding: $space-8;
+    }
+}

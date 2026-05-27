@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}U+0412U+0445U+043EU+0434 U+2014 Minder{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <a href="{% url 'index' %}" class="auth-logo">
+            <span class="logo-icon">U+25C8</span>
+            <span class="logo-text">Minder</span>
+        </a>
+
+        <h1 class="auth-title">U+0412U+0445U+043EU+0434 U+0432 U+0430U+043AU+043AU+0430U+0443U+043DU+0442</h1>
+        <p class="auth-subtitle">U+0412U+0432U+0435U+0434U+0438U+0442U+0435 U+0441U+0432U+043EU+0438 U+0434U+0430U+043DU+043DU+044BU+0435 U+0434U+043BU+044F U+0432U+0445U+043EU+0434U+0430</p>
+
+        <form id="login-form" class="auth-form" novalidate>
+            <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+
+            <div class="form-group">
+                <label for="username">U+041BU+043EU+0433U+0438U+043D</label>
+                <input type="text" id="username" name="username" class="form-input" 
+                       placeholder="U+0412U+0432U+0435U+0434U+0438U+0442U+0435 U+043BU+043EU+0433U+0438U+043D" autocomplete="username" required>
+                <span class="form-error" id="username-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">U+041FU+0430U+0440U+043EU+043BU+044C</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" class="form-input" 
+                           placeholder="U+0412U+0432U+0435U+0434U+0438U+0442U+0435 U+043FU+0430U+0440U+043EU+043Bu+044C" autocomplete="current-password" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+                <span class="form-error" id="password-error"></span>
+            </div>
+
+            <div class="form-error form-error-main" id="form-error"></div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+                <span class="btn-text">U+0412U+043EU+0439U+0442U+0438</span>
+                <span class="btn-loader" style="display:none;">
+                    <svg class="spinner" width="20" height="20" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </span>
+            </button>
+        </form>
+
+        <p class="auth-footer">
+            U+041DU+0435U+0442 U+0430U+043AU+043AU+0430U+0443U+043DU+0442U+0430? <a href="{% url 'register' %}" class="link">U+0417U+0430U+0440U+0435U+0433U+0438U+0441U+0442U+0440U+0438U+0440U+043EU+0432U+0430U+0442U+044CU+0441U+044F</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}

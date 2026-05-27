@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}U+0410+043A+043A+0430+0443+043D+0442 U+2014 Minder{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block content %}
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="{% url 'database' %}" class="sidebar-logo">
+                <span class="logo-icon">U+25C8</span>
+                <span class="logo-text">Minder</span>
+            </a>
+            <button class="sidebar-close" id="sidebar-close" type="button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span>U+041F+0430+043D+0435+043B+044C</span>
+            </a>
+            <a href="{% url 'database' %}" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <span>U+0411+0430+0437+0430 U+0437+043D+0430+043D+0438+0439</span>
+            </a>
+            <a href="{% url 'account' %}" class="nav-item active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>U+0410+043A+043A+0430+0443+043D+0442</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button class="btn btn-ghost btn-small" type="button" onclick="logout()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                U+0412+044B+0439+0442+0438
+            </button>
+        </div>
+    </aside>
+
+    <div class="app-main">
+        <header class="app-header">
+            <button class="menu-toggle" id="menu-toggle" type="button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            <h1 class="page-title">U+0410+043A+043A+0430+0443+043D+0442</h1>
+        </header>
+
+        <main class="app-content">
+            <div class="account-grid">
+                <div class="account-card profile-card">
+                    <div class="profile-header">
+                        <div class="profile-avatar">{{ avatar }}</div>
+                        <div class="profile-info">
+                            <h2 class="profile-name">{{ username }}</h2>
+                            <p class="profile-email">{{ email }}</p>
+                            <span class="profile-badge">U+0410+043A+0442+0438+0432+0435+043D</span>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-value">{{ notes_count }}</span>
+                            <span class="stat-label">U+0417+0430+043C+0435+0442+043E+043A</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value">{{ date_joined|date:"d.m.Y" }}</span>
+                            <span class="stat-label">U+0420+0435+0433+0438+0441+0442+0440+0430+0446+0438+044F</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="account-card">
+                    <h3 class="card-title">U+041E U+0441+0435+0431+0435</h3>
+                    <textarea id="bio-input" class="form-textarea" rows="4" placeholder="U+0420+0430+0441+0441+043A+0430+0436+0438+0442+0435 U+043E U+0441+0435+0431+0435...">{{ bio }}</textarea>
+                    <div style="margin-top: 1rem;">
+                        <button class="btn btn-primary btn-small" type="button" onclick="saveBio()">U+0421+043E+0445+0440+0430+043D+0438+0442+044C</button>
+                    </div>
+                </div>
+
+                <div class="account-card danger-zone">
+                    <h3 class="card-title danger">U+041E+043F+0430+0441+043D+0430+044F U+0437+043E+043D+0430</h3>
+                    <p class="card-text">U+042D+0442+0438 U+0434+0435+0439+0441+0442+0432+0438+044F U+043D+0435+043E+0431+0440+0430+0442+0438+043C+044B. U+0411+0443+0434+044C+0442+0435 U+043E+0441+0442+043E+0440+043E+0436+043D+044B.</p>
+                    <button class="btn btn-danger btn-small" type="button" onclick="deleteAccount()">U+0423+0434+0430+043B+0438+0442+044C U+0430+043A+043A+0430+0443+043D+0442</button>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/app.js' %}"></script>
+{% endblock %}

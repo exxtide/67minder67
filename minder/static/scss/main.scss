@@ -1,0 +1,18 @@
+// Minder Main Stylesheet (Light Theme)
+// Imports all partials and page styles
+
+// Core
+@import 'colors';
+@import 'variables';
+@import 'mixins';
+@import 'reset';
+@import 'components';
+
+// Pages
+@import 'auth';
+@import 'landing';
+@import 'app';
+@import 'database';
+@import 'note';
+@import 'dashboard';
+@import 'account';

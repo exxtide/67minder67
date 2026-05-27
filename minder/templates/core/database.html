@@ -1,0 +1,242 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}U+0411U+0430U+0437U+0430 U+0437U+043DU+0430U+043DU+0438U+0439 U+2014 Minder{% endblock %}
+{% block body_class %}app-page{% endblock %}
+
+{% block content %}
+<div class="app-layout">
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <a href="{% url 'database' %}" class="sidebar-logo">
+                <span class="logo-icon">U+25C8</span>
+                <span class="logo-text">Minder</span>
+            </a>
+            <button class="sidebar-close" id="sidebar-close" type="button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <div class="sidebar-search">
+            <input type="text" id="sidebar-search" class="search-input" placeholder="U+041F+043E+0438+0441+043A U+0437+0430+043C+0435+0442+043E+043A..." autocomplete="off">
+            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/>
+                <path d="M21 21l-4.35-4.35"/>
+            </svg>
+        </div>
+
+        <nav class="sidebar-nav">
+            <a href="{% url 'dashboard' %}" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span>U+041F+0430+043D+0435+043B+044C</span>
+            </a>
+            <a href="{% url 'database' %}" class="nav-item active">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <span>U+0411+0430+0437+0430 U+0437+043D+0430+043D+0438+0439</span>
+            </a>
+            <a href="{% url 'account' %}" class="nav-item">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+                    <circle cx="12" cy="7" r="4"/>
+                </svg>
+                <span>U+0410+043A+043A+0430+0443+043D+0442</span>
+            </a>
+        </nav>
+
+        <div class="sidebar-section">
+            <h3 class="sidebar-section-title">U+0417+0430+043C+0435+0442+043A+0438</h3>
+            <div class="sidebar-notes" id="sidebar-notes">
+                {% for note in notes %}
+                <a href="{% url 'note_detail' note.slug %}" class="sidebar-note {% if note.is_pinned %}pinned{% endif %}">
+                    {% if note.is_pinned %}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M16 12V4H17V2H7V4H8V12L6 14V16H11.2V22H12.8V16H18V14L16 12Z"/>
+                    </svg>
+                    {% else %}
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    </svg>
+                    {% endif %}
+                    <span class="note-title">{{ note.title }}</span>
+                </a>
+                {% empty %}
+                <p class="sidebar-empty">U+041D+0435+0442 U+0437+0430+043C+0435+0442+043E+043A</p>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="btn btn-ghost btn-small" type="button" onclick="logout()">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                U+0412+044B+0439+0442+0438
+            </button>
+        </div>
+    </aside>
+
+    <div class="app-main">
+        <header class="app-header">
+            <button class="menu-toggle" id="menu-toggle" type="button">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+            </button>
+            <h1 class="page-title">U+0411+0430+0437+0430 U+0437+043D+0430+043D+0438+0439</h1>
+            <div class="header-actions">
+                <button class="btn btn-primary btn-small" type="button" onclick="openCreateModal()">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"/>
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                    </svg>
+                    U+041D+043E+0432+0430+044F U+0437+0430+043C+0435+0442+043A+0430
+                </button>
+            </div>
+        </header>
+
+        <main class="app-content">
+            <div class="database-layout">
+                <div class="notes-panel" id="notes-panel">
+                    <div class="notes-toolbar">
+                        <div class="search-box">
+                            <input type="text" id="main-search" class="search-input" placeholder="U+041F+043E+0438+0441+043A U+043F+043E U+0432+0441+0435+043C U+0437+0430+043C+0435+0442+043A+0430+043C..." autocomplete="off">
+                            <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8"/>
+                                <path d="M21 21l-4.35-4.35"/>
+                            </svg>
+                        </div>
+                        <div class="view-toggle">
+                            <button class="view-btn active" data-view="list" type="button" onclick="setView('list')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="3" y1="6" x2="21" y2="6"/>
+                                    <line x1="3" y1="12" x2="21" y2="12"/>
+                                    <line x1="3" y1="18" x2="21" y2="18"/>
+                                </svg>
+                            </button>
+                            <button class="view-btn" data-view="grid" type="button" onclick="setView('grid')">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="notes-list list-view" id="notes-list">
+                        {% for note in notes %}
+                        <a href="{% url 'note_detail' note.slug %}" class="note-card {% if note.is_pinned %}pinned{% endif %}">
+                            <div class="note-card-header">
+                                <h3 class="note-card-title">{{ note.title }}</h3>
+                                {% if note.is_pinned %}
+                                <span class="pin-badge">U+1F4CC</span>
+                                {% endif %}
+                            </div>
+                            <p class="note-card-preview">{{ note.content|truncatewords:20 }}</p>
+                            <div class="note-card-meta">
+                                <span>{{ note.updated_at|date:"d.m.Y H:i" }}</span>
+                                <span class="note-links">
+                                    {{ note.outgoing_links.count }} U+0441+0432+044F+0437+0435+0439
+                                </span>
+                            </div>
+                        </a>
+                        {% empty %}
+                        <div class="empty-state">
+                            <div class="empty-icon">U+1F4DD</div>
+                            <h3>U+041D+0430+0447+043D+0438+0442+0435 U+0441 U+043F+0435+0440+0432+043E+0439 U+0437+0430+043C+0435+0442+043A+0438</h3>
+                            <p>U+0421+043E+0437+0434+0430+0439+0442+0435 U+0437+0430+043C+0435+0442+043A+0443, U+0447+0442+043E+0431+044B U+043D+0430+0447+0430+0442+044C U+0441+0442+0440+043E+0438+0442+044C U+0441+0432+043E+044E U+0431+0430+0437+0443 U+0437+043D+0430+043D+0438+0439</p>
+                            <button class="btn btn-primary" type="button" onclick="openCreateModal()">U+0421+043E+0437+0434+0430+0442+044C U+0437+0430+043C+0435+0442+043A+0443</button>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="graph-panel" id="graph-panel">
+                    <div class="graph-header">
+                        <h3>U+0413+0440+0430+0444 U+0437+043D+0430+043D+0438+0439</h3>
+                        <div style="display:flex;gap:4px;">
+                            <button class="btn btn-ghost btn-small" type="button" onclick="zoomToFit()" title="U+041F+043E+0434+0433+043E+043D+043A+0430">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
+                                </svg>
+                            </button>
+                            <button class="btn btn-ghost btn-small" type="button" onclick="resetGraphView()" title="U+0421+0431+0440+043E+0441">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 4 23 10 17 10"/>
+                                    <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+                                </svg>
+                            </button>
+                            <button class="btn btn-ghost btn-small" type="button" onclick="refreshGraph()" title="U+041E+0431+043D+043E+0432+0438+0442+044C">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="23 4 23 10 17 10"/>
+                                    <path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="graph-canvas-container">
+                        <canvas id="graph-canvas"></canvas>
+                        <div class="graph-tooltip" id="graph-tooltip"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<!-- Create Note Modal -->
+<div class="modal" id="create-modal">
+    <div class="modal-overlay" onclick="closeCreateModal()"></div>
+    <div class="modal-content">
+        <div class="modal-header">
+            <h2>U+041D+043E+0432+0430+044F U+0437+0430+043C+0435+0442+043A+0430</h2>
+            <button class="modal-close" type="button" onclick="closeCreateModal()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 6L6 18M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div class="form-group">
+                <label for="new-note-title">U+041D+0430+0437+0432+0430+043D+0438+0435</label>
+                <input type="text" id="new-note-title" class="form-input" placeholder="U+041D+0430+0437+0432+0430+043D+0438+0435 U+0437+0430+043C+0435+0442+043A+0438" autocomplete="off">
+            </div>
+            <div class="form-group">
+                <label for="new-note-content">U+0421+043E+0434+0435+0440+0436+0438+043C+043E+0435</label>
+                <textarea id="new-note-content" class="form-textarea" rows="8" placeholder="U+0421+043E+0434+0435+0440+0436+0438+043C+043E+0435... U+0418+0441+043F+043E+043B+044C+0437+0443+0439+0442+0435 [[U+041D+0430+0437+0432+0430+043D+0438+0435]] U+0434+043B+044F U+0441+043E+0437+0434+0430+043D+0438+044F U+0441+0432+044F+0437+0435+0439"></textarea>
+            </div>
+            <div class="form-hint">
+                U+1F4A1 U+0418+0441+043F+043E+043B+044C+0437+0443+0439+0442+0435 <code>[[U+041D+0430+0437+0432+0430+043D+0438+0435 U+0437+0430+043C+0435+0442+043A+0438]]</code> U+0434+043B+044F U+0441+043E+0437+0434+0430+043D+0438+044F U+0441+0432+044F+0437+0435+0439 U+043C+0435+0436+0434+0443 U+0437+0430+043C+0435+0442+043A+0430+043C+0438
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-ghost" type="button" onclick="closeCreateModal()">U+041E+0442+043C+0435+043D+0430</button>
+            <button class="btn btn-primary" type="button" onclick="createNote()">U+0421+043E+0437+0434+0430+0442+044C</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    window.notesData = {{ notes_json|safe }};
+</script>
+<script src="{% static 'js/app.js' %}"></script>
+<script src="{% static 'js/graph.js' %}"></script>
+<script src="{% static 'js/database.js' %}"></script>
+{% endblock %}

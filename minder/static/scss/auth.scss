@@ -1,0 +1,121 @@
+@import 'colors';
+@import 'variables';
+@import 'mixins';
+
+.auth-page {
+    min-height: 100vh;
+    @include flex-center;
+    padding: $space-6;
+    background: linear-gradient(135deg, $bg-primary 0%, #f0eefc 50%, $bg-primary 100%);
+    position: relative;
+
+    &::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle at 50% 50%, rgba($purple-500, 0.06) 0%, transparent 50%);
+        pointer-events: none;
+    }
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+    position: relative;
+    z-index: 1;
+}
+
+.auth-card {
+    background: $bg-secondary;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-2xl;
+    padding: $space-10;
+    box-shadow: $shadow-lg;
+
+    @include mobile {
+        padding: $space-6;
+    }
+}
+
+.auth-logo {
+    @include flex-center;
+    gap: $space-3;
+    margin-bottom: $space-8;
+    font-size: $text-2xl;
+    font-weight: $font-bold;
+
+    .logo-icon {
+        color: $purple-600;
+        font-size: 1.5em;
+    }
+}
+
+.auth-title {
+    font-size: $text-2xl;
+    font-weight: $font-bold;
+    text-align: center;
+    margin-bottom: $space-2;
+}
+
+.auth-subtitle {
+    text-align: center;
+    color: $text-secondary;
+    font-size: $text-sm;
+    margin-bottom: $space-8;
+}
+
+.auth-form {
+    .btn-loader {
+        @include flex-center;
+    }
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: $space-6;
+    font-size: $text-sm;
+    color: $text-secondary;
+}
+
+@media (max-width: 374px) {
+    .auth-card {
+        padding: $space-5;
+        border-radius: $radius-xl;
+    }
+
+    .auth-title {
+        font-size: $text-xl;
+    }
+}
+
+@media (min-width: 1920px) {
+    .auth-container {
+        max-width: 480px;
+    }
+
+    .auth-card {
+        padding: $space-12;
+    }
+
+    .auth-title {
+        font-size: $text-3xl;
+    }
+}
+
+@media (min-width: 2560px) {
+    .auth-container {
+        max-width: 520px;
+    }
+
+    .auth-card {
+        padding: $space-16;
+    }
+
+    .form-input, .form-textarea {
+        font-size: $text-lg;
+        padding: $space-4 $space-5;
+    }
+}

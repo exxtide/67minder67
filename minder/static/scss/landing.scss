@@ -1,0 +1,319 @@
+@import 'colors';
+@import 'variables';
+@import 'mixins';
+
+.landing {
+    min-height: 100vh;
+    background: $bg-primary;
+    display: flex;
+    flex-direction: column;
+}
+
+.landing-header {
+    @include flex-between;
+    padding: $space-5 $space-8;
+    position: sticky;
+    top: 0;
+    z-index: $z-sticky;
+    @include glass;
+
+    @include mobile {
+        padding: $space-4 $space-5;
+    }
+}
+
+.logo {
+    @include flex-center;
+    gap: $space-2;
+    font-size: $text-xl;
+    font-weight: $font-bold;
+
+    .logo-icon {
+        color: $purple-600;
+        font-size: 1.4em;
+    }
+}
+
+.landing-nav {
+    @include flex-center;
+    gap: $space-3;
+}
+
+.landing-main {
+    flex: 1;
+}
+
+.hero {
+    @include flex-between;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: $space-20 $space-8;
+    gap: $space-16;
+
+    @include mobile {
+        flex-direction: column;
+        padding: $space-12 $space-5;
+        gap: $space-10;
+        text-align: center;
+    }
+}
+
+.hero-content {
+    flex: 1;
+    max-width: 600px;
+
+    @include mobile {
+        max-width: 100%;
+    }
+}
+
+.hero-title {
+    font-size: $text-5xl;
+    font-weight: $font-bold;
+    line-height: 1.1;
+    margin-bottom: $space-6;
+
+    @include mobile {
+        font-size: $text-3xl;
+    }
+
+    @media (min-width: 1920px) {
+        font-size: 3.5rem;
+    }
+
+    @media (min-width: 2560px) {
+        font-size: 4rem;
+    }
+}
+
+.gradient-text {
+    @include gradient-text;
+}
+
+.hero-subtitle {
+    font-size: $text-lg;
+    color: $text-secondary;
+    margin-bottom: $space-8;
+    line-height: 1.7;
+
+    @include mobile {
+        font-size: $text-base;
+    }
+}
+
+.hero-actions {
+    @include flex-center;
+    gap: $space-4;
+    flex-wrap: wrap;
+
+    @include mobile {
+        justify-content: center;
+    }
+}
+
+.hero-visual {
+    flex: 1;
+    max-width: 500px;
+    @include flex-center;
+
+    @include mobile {
+        max-width: 100%;
+        order: -1;
+    }
+}
+
+.graph-demo {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4/3;
+    @include flex-center;
+
+    .node {
+        position: absolute;
+        padding: $space-3 $space-5;
+        background: $bg-secondary;
+        border: 1px solid $border-default;
+        border-radius: $radius-lg;
+        font-size: $text-sm;
+        font-weight: $font-medium;
+        color: $text-secondary;
+        box-shadow: $shadow-md;
+        animation: float 6s ease-in-out infinite;
+
+        &.node-1 { top: 20%; left: 15%; animation-delay: 0s; }
+        &.node-2 { top: 15%; left: 50%; animation-delay: 1s; }
+        &.node-3 { top: 25%; left: 75%; animation-delay: 2s; }
+        &.node-4 { top: 60%; left: 25%; animation-delay: 3s; }
+        &.node-5 { top: 65%; left: 65%; animation-delay: 4s; }
+    }
+
+    .connections {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+
+        .link {
+            stroke: $purple-400;
+            stroke-width: 1.5;
+            opacity: 0.5;
+            animation: pulse 3s ease-in-out infinite;
+        }
+    }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.7; }
+}
+
+.features {
+    padding: $space-20 $space-8;
+    max-width: 1400px;
+    margin: 0 auto;
+
+    @include mobile {
+        padding: $space-12 $space-5;
+    }
+}
+
+.section-title {
+    font-size: $text-3xl;
+    font-weight: $font-bold;
+    text-align: center;
+    margin-bottom: $space-12;
+
+    @include mobile {
+        font-size: $text-2xl;
+        margin-bottom: $space-8;
+    }
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: $space-6;
+
+    @include mobile {
+        grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 375px) and (max-width: 959px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 960px) and (max-width: 1199px) {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.feature-card {
+    background: $bg-secondary;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-xl;
+    padding: $space-8;
+    transition: all $transition-base;
+
+    &:hover {
+        border-color: $purple-400;
+        transform: translateY(-4px);
+        box-shadow: $shadow-glow;
+    }
+
+    @include mobile {
+        padding: $space-6;
+    }
+
+    h3 {
+        font-size: $text-lg;
+        font-weight: $font-semibold;
+        margin-bottom: $space-3;
+    }
+
+    p {
+        color: $text-secondary;
+        font-size: $text-sm;
+        line-height: 1.6;
+    }
+}
+
+.feature-icon {
+    font-size: 2rem;
+    margin-bottom: $space-4;
+}
+
+.cta {
+    text-align: center;
+    padding: $space-24 $space-8;
+    background: linear-gradient(180deg, transparent, rgba($purple-100, 0.5));
+
+    @include mobile {
+        padding: $space-16 $space-5;
+    }
+
+    h2 {
+        font-size: $text-3xl;
+        font-weight: $font-bold;
+        margin-bottom: $space-4;
+
+        @include mobile {
+            font-size: $text-xl;
+        }
+    }
+
+    p {
+        color: $text-secondary;
+        margin-bottom: $space-8;
+        max-width: 500px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+}
+
+.landing-footer {
+    text-align: center;
+    padding: $space-8;
+    color: $text-muted;
+    font-size: $text-sm;
+    border-top: 1px solid $border-subtle;
+}
+
+@media (min-width: 1920px) {
+    .hero {
+        max-width: 1600px;
+        padding: $space-24 $space-12;
+    }
+
+    .features {
+        max-width: 1600px;
+        padding: $space-24 $space-12;
+    }
+
+    .features-grid {
+        gap: $space-8;
+    }
+}
+
+@media (min-width: 2560px) {
+    .hero {
+        max-width: 1800px;
+        padding: 8rem $space-16;
+    }
+
+    .hero-title {
+        font-size: 4.5rem;
+    }
+
+    .features {
+        max-width: 1800px;
+    }
+
+    .feature-card {
+        padding: $space-10;
+    }
+}

@@ -1,0 +1,57 @@
+@mixin flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@mixin flex-between {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+@mixin scrollbar {
+    &::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    &::-webkit-scrollbar-thumb {
+        background: $border-default;
+        border-radius: $radius-full;
+    }
+    &::-webkit-scrollbar-thumb:hover {
+        background: $border-strong;
+    }
+}
+
+@mixin glass {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    border: 1px solid $border-subtle;
+}
+
+@mixin gradient-text {
+    background: linear-gradient(135deg, $purple-500, $purple-700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+@mixin mobile {
+    @media (max-width: 959px) { @content; }
+}
+
+@mixin tablet-up {
+    @media (min-width: 960px) { @content; }
+}
+
+@mixin laptop-up {
+    @media (min-width: 1200px) { @content; }
+}
+
+@mixin desktop-up {
+    @media (min-width: 1920px) { @content; }
+}

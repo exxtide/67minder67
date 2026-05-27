@@ -1,0 +1,93 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}U+0420U+0435U+0433U+0438U+0441U+0442U+0440U+0430U+0446U+0438U+044F U+2014 Minder{% endblock %}
+{% block body_class %}auth-page{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <a href="{% url 'index' %}" class="auth-logo">
+            <span class="logo-icon">U+25C8</span>
+            <span class="logo-text">Minder</span>
+        </a>
+
+        <h1 class="auth-title">U+0421U+043E+0437+0434+0430+0442+044C U+0430+043A+043A+0430+0443+043D+0442</h1>
+        <p class="auth-subtitle">U+041D+0430+0447+043D+0438+0442+0435 U+0441+0442+0440+0443+043A+0442+0443+0440+0438+0440+043E+0432+0430+0442+044C U+0441+0432+043E+0438 U+0437+043D+0430+043D+0438+044F</p>
+
+        <form id="register-form" class="auth-form" novalidate>
+            <input type="hidden" name="csrfmiddlewaretoken" value="{{ csrf_token }}">
+
+            <div class="form-group">
+                <label for="username">U+041B+043E+0433+0438+043D</label>
+                <input type="text" id="username" name="username" class="form-input" 
+                       placeholder="U+041F+0440+0438+0434+0443+043C+0430+0439+0442+0435 U+043B+043E+0433+0438+043D" autocomplete="username" required>
+                <span class="form-hint">U+041C+0438+043D+0438+043C+0443+043C 3 U+0441+0438+043C+0432+043E+043B+0430, U+0442+043E+043B+044C+043A+043E U+0431+0443+043A+0432+044B, U+0446+0438+0444+0440+044B U+0438 U+043F+043E+0434+0447+0451+0440+043A+0438+0432+0430+043D+0438+0435</span>
+                <span class="form-error" id="username-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" class="form-input" 
+                       placeholder="your@email.com" autocomplete="email" required>
+                <span class="form-error" id="email-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password">U+041F+0430+0440+043E+043B+044C</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password" name="password" class="form-input" 
+                           placeholder="U+041C+0438+043D+0438+043C+0443+043C 8 U+0441+0438+043C+0432+043E+043B+043E+0432" autocomplete="new-password" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('password')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="password-strength" id="password-strength">
+                    <div class="strength-bar">
+                        <div class="strength-fill" id="strength-fill"></div>
+                    </div>
+                    <span class="strength-text" id="strength-text"></span>
+                </div>
+                <span class="form-error" id="password-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label for="password_confirm">U+041F+043E+0434+0442+0432+0435+0440+0434+0438+0442+0435 U+043F+0430+0440+043E+043B+044C</label>
+                <div class="password-wrapper">
+                    <input type="password" id="password_confirm" name="password_confirm" class="form-input" 
+                           placeholder="U+041F+043E+0432+0442+043E+0440+0438+0442+0435 U+043F+0430+0440+043E+043B+044C" autocomplete="new-password" required>
+                    <button type="button" class="password-toggle" onclick="togglePassword('password_confirm')">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+                <span class="form-error" id="password_confirm-error"></span>
+            </div>
+
+            <div class="form-error form-error-main" id="form-error"></div>
+
+            <button type="submit" class="btn btn-primary btn-full" id="submit-btn">
+                <span class="btn-text">U+0421+043E+0437+0434+0430+0442+044C U+0430+043A+043A+0430+0443+043D+0442</span>
+                <span class="btn-loader" style="display:none;">
+                    <svg class="spinner" width="20" height="20" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3" fill="none" stroke-linecap="round"/>
+                    </svg>
+                </span>
+            </button>
+        </form>
+
+        <p class="auth-footer">
+            U+0423+0436+0435 U+0435+0441+0442+044C U+0430+043A+043A+0430+0443+043D+0442? <a href="{% url 'login' %}" class="link">U+0412+043E+0439+0442+0438</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/auth.js' %}"></script>
+{% endblock %}

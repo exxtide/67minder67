@@ -1,0 +1,203 @@
+@import 'colors';
+@import 'variables';
+@import 'mixins';
+
+.note-detail {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.note-view {
+    .note-title {
+        font-size: $text-3xl;
+        font-weight: $font-bold;
+        margin-bottom: $space-4;
+        line-height: 1.2;
+        color: $text-primary;
+
+        @include mobile {
+            font-size: $text-2xl;
+        }
+    }
+
+    .note-meta {
+        @include flex-center;
+        gap: $space-6;
+        font-size: $text-xs;
+        color: $text-muted;
+        margin-bottom: $space-8;
+        padding-bottom: $space-6;
+        border-bottom: 1px solid $border-subtle;
+
+        @include mobile {
+            gap: $space-3;
+            flex-wrap: wrap;
+        }
+    }
+
+    .note-content {
+        font-size: $text-base;
+        line-height: 1.8;
+        color: $text-secondary;
+
+        p {
+            margin-bottom: $space-4;
+        }
+
+        h1, h2, h3, h4 {
+            color: $text-primary;
+            margin-top: $space-8;
+            margin-bottom: $space-4;
+        }
+
+        h1 { font-size: $text-2xl; }
+        h2 { font-size: $text-xl; }
+        h3 { font-size: $text-lg; }
+
+        ul, ol {
+            margin-left: $space-6;
+            margin-bottom: $space-4;
+        }
+
+        ul { list-style: disc; }
+        ol { list-style: decimal; }
+
+        li {
+            margin-bottom: $space-2;
+        }
+
+        a {
+            color: $purple-600;
+            text-decoration: underline;
+
+            &:hover {
+                color: $purple-500;
+            }
+        }
+
+        code {
+            background: $bg-tertiary;
+            padding: $space-1 $space-2;
+            border-radius: $radius-sm;
+            font-family: $font-mono;
+            font-size: 0.9em;
+            color: $purple-700;
+        }
+
+        pre {
+            background: $bg-tertiary;
+            padding: $space-4;
+            border-radius: $radius-lg;
+            overflow-x: auto;
+            margin-bottom: $space-4;
+
+            code {
+                background: none;
+                padding: 0;
+            }
+        }
+
+        blockquote {
+            border-left: 3px solid $purple-500;
+            padding-left: $space-4;
+            margin-left: 0;
+            margin-bottom: $space-4;
+            color: $text-secondary;
+            font-style: italic;
+        }
+
+        .wiki-link {
+            color: $purple-600;
+            background: rgba($purple-600, 0.06);
+            padding: $space-1 $space-2;
+            border-radius: $radius-sm;
+            text-decoration: none;
+            transition: all $transition-fast;
+
+            &:hover {
+                background: rgba($purple-600, 0.12);
+            }
+
+            &.broken {
+                color: $error;
+                background: rgba($error, 0.06);
+            }
+        }
+
+        .colored-text {
+            display: inline;
+        }
+    }
+}
+
+.note-edit {
+    .note-title-input {
+        font-size: $text-2xl;
+        font-weight: $font-bold;
+        margin-bottom: $space-4;
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid $border-subtle;
+        border-radius: 0;
+        padding: $space-3 0;
+        color: $text-primary;
+
+        &:focus {
+            border-color: $purple-500;
+            box-shadow: none;
+        }
+    }
+
+    .editor-wrapper {
+        position: relative;
+        margin-bottom: $space-6;
+    }
+
+    .note-content-input {
+        font-family: $font-sans;
+        font-size: $text-base;
+        line-height: 1.8;
+        background: $bg-secondary;
+        min-height: 500px;
+        border: 1px solid $border-default;
+        border-radius: $radius-lg;
+        padding: $space-5;
+        transition: border-color $transition-base;
+
+        &:focus {
+            outline: none;
+            border-color: $purple-500;
+            box-shadow: 0 0 0 3px rgba($purple-500, 0.08);
+        }
+    }
+
+    .edit-actions {
+        @include flex-center;
+        gap: $space-4;
+        justify-content: flex-end;
+    }
+}
+
+@media (min-width: 1920px) {
+    .note-detail {
+        max-width: 1000px;
+    }
+
+    .note-view .note-title {
+        font-size: 2.5rem;
+    }
+}
+
+@media (min-width: 2560px) {
+    .note-detail {
+        max-width: 1200px;
+    }
+
+    .note-view .note-title {
+        font-size: 3rem;
+    }
+
+    .note-content-input {
+        min-height: 600px;
+    }
+}

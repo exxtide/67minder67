@@ -1,0 +1,329 @@
+@import 'colors';
+@import 'variables';
+@import 'mixins';
+
+.database-layout {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: $space-6;
+    height: calc(100vh - #{$header-height + $space-12});
+
+    @include mobile {
+        grid-template-columns: 1fr;
+        height: auto;
+    }
+
+    @media (min-width: 960px) and (max-width: 1199px) {
+        grid-template-columns: 1fr 300px;
+    }
+}
+
+.notes-panel {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.notes-toolbar {
+    @include flex-between;
+    gap: $space-4;
+    margin-bottom: $space-4;
+    flex-wrap: wrap;
+}
+
+.notes-list {
+    display: grid;
+    gap: $space-4;
+    overflow-y: auto;
+    @include scrollbar;
+    flex: 1;
+    align-content: start;
+
+    &.grid-view {
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    }
+
+    &.list-view {
+        grid-template-columns: 1fr;
+    }
+}
+
+.note-card {
+    background: $bg-secondary;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-xl;
+    padding: $space-5;
+    transition: all $transition-base;
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+
+    &:hover {
+        border-color: $purple-400;
+        transform: translateY(-2px);
+        box-shadow: $shadow-glow;
+    }
+
+    &.pinned {
+        border-color: rgba($purple-500, 0.2);
+    }
+}
+
+.note-card-header {
+    @include flex-between;
+    gap: $space-3;
+}
+
+.note-card-title {
+    font-size: $text-lg;
+    font-weight: $font-semibold;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.pin-badge {
+    font-size: $text-sm;
+}
+
+.note-card-preview {
+    color: $text-secondary;
+    font-size: $text-sm;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.note-card-meta {
+    @include flex-between;
+    font-size: $text-xs;
+    color: $text-muted;
+    margin-top: auto;
+    padding-top: $space-3;
+    border-top: 1px solid $border-subtle;
+}
+
+.note-links {
+    color: $purple-600;
+}
+
+// Graph panel
+.graph-panel {
+    background: $bg-secondary;
+    border: 1px solid $border-subtle;
+    border-radius: $radius-xl;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: $shadow-sm;
+
+    @include mobile {
+        height: 400px;
+    }
+}
+
+.graph-header {
+    @include flex-between;
+    padding: $space-4 $space-5;
+    border-bottom: 1px solid $border-subtle;
+
+    h3 {
+        font-size: $text-sm;
+        font-weight: $font-semibold;
+    }
+}
+
+.graph-canvas-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, $bg-secondary 0%, #faf8ff 100%);
+}
+
+#graph-canvas {
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+
+    &:active {
+        cursor: grabbing;
+    }
+}
+
+.graph-tooltip {
+    position: absolute;
+    background: $bg-secondary;
+    border: 1px solid $border-default;
+    border-radius: $radius-md;
+    padding: $space-2 $space-3;
+    font-size: $text-xs;
+    font-weight: 500;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity $transition-fast;
+    z-index: 10;
+    box-shadow: $shadow-md;
+    color: $text-primary;
+}
+
+// Cluster legend
+.cluster-legend {
+    position: absolute;
+    bottom: $space-3;
+    left: $space-3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: $space-2;
+    z-index: 10;
+}
+
+.cluster-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: $space-1;
+    padding: $space-1 $space-3;
+    border-radius: $radius-full;
+    font-size: $text-xs;
+    font-weight: 500;
+    background: $bg-secondary;
+    border: 1px solid $border-default;
+    color: $text-secondary;
+
+    .cluster-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+    }
+}
+
+// Graph controls
+.graph-controls {
+    position: absolute;
+    bottom: $space-3;
+    right: $space-3;
+    display: flex;
+    flex-direction: column;
+    gap: $space-1;
+    z-index: 10;
+
+    .graph-control-btn {
+        width: 32px;
+        height: 32px;
+        border-radius: $radius-md;
+        background: $bg-secondary;
+        border: 1px solid $border-default;
+        color: $text-secondary;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all $transition-fast;
+
+        &:hover {
+            background: $bg-hover;
+            color: $text-primary;
+        }
+    }
+}
+
+// Empty state
+.empty-state {
+    @include flex-center;
+    flex-direction: column;
+    text-align: center;
+    padding: $space-16;
+    grid-column: 1 / -1;
+
+    .empty-icon {
+        font-size: 3rem;
+        margin-bottom: $space-4;
+    }
+
+    h3 {
+        font-size: $text-xl;
+        font-weight: $font-semibold;
+        margin-bottom: $space-3;
+    }
+
+    p {
+        color: $text-secondary;
+        margin-bottom: $space-6;
+        max-width: 300px;
+    }
+}
+
+// Wikilink autocomplete
+.wikilink-autocomplete {
+    position: absolute;
+    background: $bg-secondary;
+    border: 1px solid $border-default;
+    border-radius: $radius-lg;
+    box-shadow: $shadow-lg;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: $z-dropdown;
+    min-width: 250px;
+
+    .autocomplete-item {
+        padding: $space-3 $space-4;
+        font-size: $text-sm;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: $space-2;
+        color: $text-primary;
+
+        &:hover, &.active {
+            background: rgba($purple-600, 0.06);
+        }
+
+        svg {
+            flex-shrink: 0;
+            color: $text-muted;
+        }
+
+        .note-title {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .create-new {
+            color: $purple-600;
+            font-weight: 500;
+        }
+    }
+
+    .autocomplete-empty {
+        padding: $space-3 $space-4;
+        font-size: $text-sm;
+        color: $text-muted;
+    }
+}
+
+@media (min-width: 1920px) {
+    .database-layout {
+        grid-template-columns: 1fr 420px;
+        gap: $space-8;
+    }
+
+    .notes-list.grid-view {
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    }
+}
+
+@media (min-width: 2560px) {
+    .database-layout {
+        grid-template-columns: 1fr 480px;
+        gap: $space-10;
+    }
+
+    .note-card {
+        padding: $space-6;
+    }
+
+    .note-card-title {
+        font-size: $text-xl;
+    }
+}
